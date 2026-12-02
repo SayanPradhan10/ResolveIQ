@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b38" />
+    <title>ResolveIQ — customer intelligence copilot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" data-nav="overview" aria-label="ResolveIQ home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Resolve<span>IQ</span></span>
+        </a>
+
+        <div class="workspace-switcher">
+          <span class="workspace-avatar">A</span>
+          <span><b>Acme Commerce</b><small>Customer Operations</small></span>
+          <span class="chevron">⌄</span>
+        </div>
+
+        <nav class="nav-list">
+          <p class="nav-label">Workspace</p>
+          <a class="nav-link active" href="#overview" data-nav="overview"><span>▦</span> Overview</a>
+          <a class="nav-link" href="#queue" data-nav="queue"><span>◫</span> Review queue <em id="nav-review-count">0</em></a>
+          <a class="nav-link" href="#copilot" data-nav="copilot"><span>✦</span> Ask Copilot</a>
+          <a class="nav-link" href="#quality" data-nav="quality"><span>⌁</span> Quality signals</a>
+          <p class="nav-label nav-label--lower">Configure</p>
+          <a class="nav-link" href="#sources" data-nav="sources"><span>▤</span> Knowledge sources</a>
+          <a class="nav-link" href="#settings" data-nav="settings"><span>⚙</span> Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="mini-user"><span>SK</span><div><b>Sayan Kumar</b><small>Product analyst</small></div><button aria-label="Open user menu">•••</button></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="page-title">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="sync-status"><i></i> Analysis ready</span>
+            <button class="icon-button" aria-label="Notifications">♧<b>3</b></button>
+            <button class="avatar-button" aria-label="Profile">SK</button>
+          </div>
+        </header>
+
+        <section class="page visible" id="overview">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">CUSTOMER INTELLIGENCE · NOV 28 – DEC 02</p>
+              <h1>Make every customer signal count.</h1>
+              <p class="subheading">Turn unstructured feedback into decisive next steps—without losing the human context.</p>
+            </div>
+            <div class="heading-actions">
+              <input id="csv-input" type="file" accept=".csv,text/csv" hidden />
+              <button class="button button-secondary" id="upload-button"><span>↑</span> Import feedback</button>
+              <button class="button button-primary" data-go="copilot"><span>✦</span> Ask Copilot</button>
+            </div>
+          </div>
+
+          <div class="ingest-strip" id="ingest-strip">
+            <span class="ingest-icon">✦</span>
+            <span><b>Signal engine active</b> Your feedback is validated, categorized, and source-aware.</span>
+            <button data-go="sources">View sources <span>→</span></button>
+          </div>
+
+          <div class="metric-grid" aria-live="polite">
+            <article class="metric-card">
+              <div class="metric-top"><span>Feedback analyzed</span><button aria-label="Feedback analyzed information">i</button></div>
+              <strong id="metric-tickets">—</strong>
+              <p><i class="trend-up">↗</i> <span id="metric-tickets-note">Validated records</span></p>
+              <span class="metric-glyph glyph-blue">◌</span>
+            </article>
+            <article class="metric-card warning-card">
+              <div class="metric-top"><span>Needs attention</span><button aria-label="Needs attention information">i</button></div>
+              <strong id="metric-priority">—</strong>
+              <p><i class="trend-down">↗</i> High-priority signals</p>
+              <span class="metric-glyph glyph-orange">!</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Positive sentiment</span><button aria-label="Positive sentiment information">i</button></div>
+              <strong id="metric-positive">—</strong>
+              <p><i class="trend-up">↗</i> Across all feedback</p>
+              <span class="metric-glyph glyph-lilac">⌁</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Response quality</span><button aria-label="Response quality information">i</button></div>
+              <strong id="metric-quality">—</strong>
+              <p><i class="trend-up">↗</i> Policy-grounded drafts</p>
+              <span class="metric-glyph glyph-green">✓</span>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel chart-panel">
+              <div class="panel-header">
+                <div><h2>Signal volume</h2><p>Daily feedback processed</p></div>
+                <button class="period-control">Last 7 days <span>⌄</span></button>
+              </div>
+              <div class="chart-wrap"><div class="bar-chart" id="bar-chart" aria-label="Daily feedback volume bar chart"></div></div>
+              <div class="chart-caption"><span><i></i> Feedback records</span><b>Data quality: <em>98.4%</em></b></div>
+            </article>
+
+            <article class="panel sentiment-panel">
+              <div class="panel-header"><div><h2>Customer mood</h2><p>Across validated messages</p></div><button class="plain-button" data-go="quality">Details →</button></div>
+              <div class="mood-body">
+                <div class="donut" id="sentiment-donut"><div><b id="donut-total">—</b><span>signals</span></div></div>
+                <div class="legend" id="sentiment-legend"></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel themes-panel">
+            <div class="panel-header"><div><h2>What customers are telling you</h2><p>Auto-clustered feedback themes, ready for review</p></div><button class="plain-button" data-go="queue">Open queue →</button></div>
+            <div class="theme-list" id="theme-list"></div>
+          </article>
+
+          <article class="focus-callout" id="focus-callout">
+            <div class="callout-orb">✦</div>
+            <div><p class="eyebrow">RECOMMENDED NEXT MOVE</p><h2 id="focus-title">Find the pattern behind your customer friction.</h2><p id="focus-copy">Review source-backed recommendations before replying at scale.</p></div>
+            <button class="button button-dark" data-go="copilot">Explore with Copilot <span>→</span></button>
+          </article>
+        </section>
+
+        <section class="page" id="queue">
+          <div class="page-heading compact-heading">
+            <div><p class="eyebrow">TRIAGE WORKSPACE</p><h1>Review queue</h1><p class="subheading">Prioritised by urgency, sentiment, and policy impact.</p></div>
+            <button class="button button-secondary" id="queue-export">↓ Export review list</button>
+          </div>
+          <div class="queue-layout">
+            <article class="panel tickets-panel">
+              <div class="filters"><button class="filter active" data-filter="All">All signals</button><button class="filter" data-filter="High">High priority</button><button class="filter" data-filter="Billing">Billing</button><button class="filter" data-filter="Delivery">Delivery</button><button class="filter" data-filter="Account access">Access</button></div>
+              <div class="table-scroll"><table><thead><tr><th>Customer signal</th><th>Theme</th><th>AI signal</th><th>Status</th><th></th></tr></thead><tbody id="ticket-table"></tbody></table></div>
+            </article>
+            <aside class="ticket-empty" id="ticket-detail"><span class="detail-spark">✦</span><h2>Select a signal</h2><p>Choose a feedback item to inspect the original message, source policy, and response draft.</p></aside>
+          </div>
+        </section>
+
+        <section class="page" id="copilot">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">SOURCE-AWARE ASSISTANT</p><h1>Ask ResolveIQ</h1><p class="subheading">Explore trends, get a safe next step, and see the policy behind every answer.</p></div><span class="model-badge"><i></i> Grounded responses</span></div>
+          <div class="copilot-layout">
+            <article class="panel chat-panel">
+              <div class="chat-intro"><span class="ai-avatar">✦</span><div><b>ResolveIQ Copilot</b><p>Connected to 4 verified knowledge sources</p></div></div>
+              <div class="chat-stream" id="chat-stream" aria-live="polite">
+                <div class="chat-message assistant"><span class="chat-avatar">✦</span><div><p>What should we solve for first? I can surface the biggest issue, explain a policy, or help write a customer response.</p><div class="prompt-chips"><button data-prompt="What should we prioritise this week?">Prioritise this week</button><button data-prompt="How should we handle a refund request?">Handle a refund</button><button data-prompt="What should we do about account access?">Fix account access</button></div></div></div>
+              </div>
+              <form class="chat-composer" id="chat-form"><label class="sr-only" for="chat-input">Ask ResolveIQ</label><input id="chat-input" autocomplete="off" placeholder="Ask about your feedback, a policy, or a customer issue…" /><button class="send-button" aria-label="Send question">↑</button></form>
+              <p class="disclaimer">ResolveIQ grounds replies in uploaded feedback and approved sources. Verify before sending externally.</p>
+            </article>
+            <aside class="copilot-side">
+              <article class="panel knowledge-card"><p class="eyebrow">KNOWLEDGE IN USE</p><h2>Built for safe answers.</h2><div class="source-stack"><span><i class="source-icon blue">▤</i> Refund & billing policy <b>verified</b></span><span><i class="source-icon orange">▱</i> Delivery promise guide <b>verified</b></span><span><i class="source-icon purple">⌁</i> Account recovery playbook <b>verified</b></span></div><button class="plain-button" data-go="sources">Manage sources →</button></article>
+              <article class="tip-card"><span>✦</span><div><b>Interview-ready detail</b><p>Every answer includes its source, not just a confident-sounding output.</p></div></article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="quality">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">MODEL OBSERVABILITY</p><h1>Quality signals</h1><p class="subheading">Make sure your AI improves the customer experience, not just response speed.</p></div></div>
+          <div class="quality-grid">
+            <article class="panel quality-score"><p class="eyebrow">GROUNDED RESPONSE SCORE</p><strong id="quality-score-big">88<span>/100</span></strong><div class="quality-meter"><i></i></div><p>Measured from source coverage and reviewer feedback.</p></article>
+            <article class="panel evaluation-card"><h2>Evaluation checklist</h2><div class="check-row"><span>✓</span><div><b>Source coverage</b><p>Every generated draft shows its supporting policy.</p></div><strong>100%</strong></div><div class="check-row"><span>✓</span><div><b>Data validity</b><p>Rows missing usable customer feedback are rejected.</p></div><strong>98%</strong></div><div class="check-row"><span>✓</span><div><b>Human feedback</b><p>Use the rating buttons in the queue to improve quality.</p></div><strong id="rating-count">0 ratings</strong></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="sources">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">RETRIEVAL CONTROLS</p><h1>Knowledge sources</h1><p class="subheading">Approved material the copilot can cite before producing a recommendation.</p></div></div>
+          <article class="panel source-table"><div class="source-row"><i class="source-icon blue">▤</i><div><b>Refund & billing policy</b><p>Policy document · 12 sections</p></div><span class="verified">● Verified</span><button>•••</button></div><div class="source-row"><i class="source-icon orange">▱</i><div><b>Delivery promise guide</b><p>Operations guide · 8 sections</p></div><span class="verified">● Verified</span><button>•••</button></div><div class="source-row"><i class="source-icon purple">⌁</i><div><b>Account recovery playbook</b><p>Support playbook · 6 sections</p></div><span class="verified">● Verified</span><button>•••</button></div><div class="source-row"><i class="source-icon green">◇</i><div><b>Product quality playbook</b><p>Support playbook · 10 sections</p></div><span class="verified">● Verified</span><button>•••</button></div></article>
+        </section>
+
+        <section class="page" id="settings"><div class="page-heading compact-heading"><div><p class="eyebrow">WORKSPACE</p><h1>Settings</h1><p class="subheading">Demo configuration for the ResolveIQ workspace.</p></div></div><article class="panel settings-card"><h2>How this demo works</h2><p>Import a CSV with <code>message</code>, <code>customer</code>, <code>date</code>, <code>channel</code>, and <code>product</code> columns. The API validates each row and runs transparent rule-based categorisation, sentiment, and urgency scoring.</p><button class="button button-secondary" id="load-sample">Restore sample feedback</button></article></section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

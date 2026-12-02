@@ -1,0 +1,13 @@
+id,customer,message,date,channel,product
+CS-1048,Maya Patel,"I was charged twice for my annual plan. I need a refund urgently.",2026-11-28,Email,Plus
+CS-1049,Noah Wilson,"The tracking page says delivered but my package never arrived.",2026-11-28,Chat,Starter
+CS-1050,Anika Shah,"The new dashboard is excellent and much faster than before. Thank you!",2026-11-29,Web,Plus
+CS-1051,Lucas Martin,"I cannot log in after resetting my password. The OTP keeps failing.",2026-11-29,Email,Starter
+CS-1052,Sophia Lee,"My order is late again and no one has shared an update.",2026-11-30,Chat,Core
+CS-1053,Ethan Brown,"The app crashes whenever I try to export a report. This is blocking my work.",2026-11-30,Web,Plus
+CS-1054,Ava Rodriguez,"Support fixed my billing question quickly. Great experience.",2026-12-01,Email,Core
+CS-1055,Arjun Mehta,"The item arrived damaged and the quality is disappointing.",2026-12-01,Chat,Starter
+CS-1056,Olivia Davis,"Please cancel my subscription. The renewal price was not clear.",2026-12-01,Web,Plus
+CS-1057,Liam Taylor,"Login works now but the recovery steps were confusing.",2026-12-02,Email,Core
+CS-1058,Priya Nair,"Delivery was quick and the product works perfectly.",2026-12-02,Web,Starter
+CS-1059,Daniel Kim,"My invoice has the wrong amount. Please check this today.",2026-12-02,Chat,Plus
